@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Question</title>
+  <style>
+    body {
+      background: #ff4d6d;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 300px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #4caf50;
+      color: white;
+      margin-right: 10px;
+    }
+
+    #no {
+      background: #ef4444;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1 id="question"></h1>
+    <button id="yes" onclick="yesClicked()">YES ❤️</button>
+  </div>
+
+  <button id="no">NO ❌</button>
+
+  <script>
+    // naam sirf link se lena
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
+
+    // question text
+    if (name) {
+      document.getElementById("question").innerText =
+        name + ", mere bachho ki mummy banogi kya? 😌";
+    } else {
+      document.getElementById("question").innerText =
+        "mere bachho ki mummy banogi kya? 😌";
+    }
+
+    // NO button bhaagna
+    const noBtn = document.getElementById("no");
+
+    function moveNo() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+
+    // YES click
+    function yesClicked() {
+      document.body.innerHTML =
+        "<h1 style='color:white; font-size:30px;'>Love You ❤️😍</h1>";
+    }
+  </script>
+
+</body>
+</html>
